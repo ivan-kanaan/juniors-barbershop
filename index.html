@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Junior's Barbershop – Premium grooming, expert fades, beard sculpting & laser hair removal in Ajaltoun, Lebanon. 5.0★ rated. Book your chair today.">
+  <title>Junior's Barbershop | Premium Grooming in Ajaltoun</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #0a0a0a;
+      --bg-card: #141414;
+      --bg-hover: #1c1c1c;
+      --gold: #c9a227;
+      --gold-light: #e6c35c;
+      --gold-gradient: linear-gradient(135deg, #c9a227 0%, #f4d56a 100%);
+      --text-light: #f8f8f8;
+      --text-muted: #a3a3a3;
+      --border: rgba(255,255,255,0.08);
+      --shadow: 0 8px 30px rgba(0,0,0,0.4);
+      --radius: 12px;
+      --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg-dark); color: var(--text-light); line-height: 1.6; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1.2; }
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+    img { max-width: 100%; display: block; }
+    section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+    /* NAV */
+    header { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; background: rgba(10,10,10,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 1rem 2rem; }
+    .nav-container { display: flex; justify-content: flex-end; align-items: center; max-width: 1200px; margin: 0 auto; }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a { font-size: 0.95rem; font-weight: 500; color: #ffffff; position: relative; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a::after { content:''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--gold); transition: var(--transition); }
+    .nav-links a:hover::after { width: 100%; }
+    .btn-primary { background: var(--gold-gradient); color: #0a0a0a; padding: 0.7rem 1.5rem; border-radius: 50px; font-weight: 600; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(201,162,39,0.3); transition: var(--transition); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,162,39,0.5); }
+    .mobile-toggle { display: none; background: none; border: none; color: var(--text-light); font-size: 1.5rem; cursor: pointer; margin-left: auto; }
+
+    /* HERO */
+    #hero { padding-top: 8rem; min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; overflow: hidden; }
+    #hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 30% 20%, rgba(201,162,39,0.15) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(230,195,92,0.1) 0%, transparent 50%); z-index: -1; }
+    .hero-stars { display: flex; gap: 0.25rem; justify-content: center; margin-bottom: 0.8rem; }
+    .hero-stars i { color: #f4d56a; font-size: 1.2rem; }
+    #hero h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); margin-bottom: 0.5rem; background: linear-gradient(180deg, #fff 40%, #c9a227 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-sub { color: var(--gold-light); font-size: 1.1rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1rem; font-weight: 500; }
+    .subtitle { font-size: 1.1rem; color: var(--text-muted); max-width: 650px; margin-bottom: 2rem; }
+    .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 0.7rem 1.5rem; border-radius: 50px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; }
+    .btn-outline:hover { background: rgba(201,162,39,0.15); }
+
+    /* SERVICES - 3x3 CENTERED GRID */
+    #services { text-align: center; }
+    .section-title { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .section-sub { color: var(--text-muted); margin-bottom: 3rem; }
+    .services-grid { 
+      display: grid; 
+      grid-template-columns: repeat(3, 1fr); 
+      justify-content: center;
+      gap: 1.5rem; 
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .service-card { 
+      background: var(--bg-card); 
+      border: 1px solid var(--border); 
+      border-radius: var(--radius); 
+      padding: 2.5rem 1.5rem; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      text-align: center; 
+      transition: var(--transition); 
+      height: 100%;
+    }
+    .service-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: var(--shadow); }
+    .service-card i { font-size: 2rem; color: var(--gold); margin-bottom: 1rem; }
+    .service-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .service-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* ABOUT */
+    #about { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .about-text h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .about-text p { margin-bottom: 1rem; color: var(--text-muted); }
+    .highlight { color: var(--gold-light); font-weight: 500; }
+    .about-visual { 
+      background: linear-gradient(135deg, #141414 0%, #1a1a1a 100%); 
+      border: 1px solid var(--border); 
+      border-radius: var(--radius); 
+      min-height: 400px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      position: relative; 
+      overflow: hidden;
+    }
+    .about-img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+
+    /* REVIEWS */
+    #reviews { text-align: center; background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .review-card { background: var(--bg-dark); padding: 2rem; border-radius: var(--radius); border: 1px solid var(--border); text-align: left; }
+    .stars { color: #f4d56a; margin-bottom: 0.5rem; }
+    .review-text { font-style: italic; color: #d1d1d1; margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.5; }
+    .review-author { display: flex; align-items: center; gap: 0.8rem; }
+    .review-author .initials { width: 35px; height: 35px; background: var(--gold-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #0a0a0a; font-size: 0.8rem; }
+    .review-author span { font-weight: 500; font-size: 0.9rem; }
+
+    /* BOOKING */
+    #booking { text-align: center; background: linear-gradient(135deg, #0f0f0f 0%, #151515 100%); }
+    .booking-box { background: var(--bg-card); padding: 3rem; border-radius: var(--radius); border: 1px solid var(--gold); max-width: 600px; margin: 0 auto; }
+    .booking-box h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+    .booking-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem; margin: 2rem 0; text-align: center; }
+    .info-block i { font-size: 1.2rem; color: var(--gold); margin-bottom: 0.5rem; }
+    .info-block p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* FOOTER */
+    footer { background: #050505; padding: 3rem 2rem 1.5rem; border-top: 1px solid var(--border); text-align: center; }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-muted); font-size: 0.9rem; }
+    .footer-links a:hover { color: var(--gold); }
+    .socials { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+    .socials a { width: 40px; height: 40px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); transition: var(--transition); }
+    .socials a:hover { background: var(--gold); color: #0a0a0a; border-color: var(--gold); }
+    .copyright { color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+
+    /* ANIMATIONS */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      #about { grid-template-columns: 1fr; }
+      .about-visual { min-height: 300px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .nav-container { justify-content: flex-end; }
+      .nav-links { position: fixed; top: 0; right: -100%; width: 75%; height: 100vh; background: var(--bg-card); flex-direction: column; justify-content: center; align-items: center; gap: 2rem; transition: var(--transition); box-shadow: -10px 0 30px rgba(0,0,0,0.5); }
+      .nav-links.active { right: 0; }
+      .mobile-toggle { display: block; z-index: 101; position: absolute; right: 1rem; }
+      section { padding: 3rem 1.5rem; }
+      .cta-group { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-outline { width: 100%; max-width: 320px; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-container">
+      <button class="mobile-toggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+      <nav class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#booking" class="btn-primary">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-stars fade-in">
+      <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+    </div>
+    <h1 class="fade-in">Junior's Barbershop</h1>
+    <p class="hero-sub fade-in">Where Precision meets Brotherhood</p>
+    <p class="subtitle fade-in">Premium grooming, expert fades, and meticulous beard sculpting. Experience the barbershop that treats you like family, not a ticket.</p>
+    <div class="cta-group fade-in">
+      <a href="#booking" class="btn-primary">Secure Your Chair</a>
+      <a href="https://www.instagram.com/juniors.barbershop1/" target="_blank" class="btn-outline"><i class="fab fa-instagram"></i> Instagram</a>
+      <a href="tel:+96170033665" class="btn-outline"><i class="fas fa-phone"></i> Call Us Directly</a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2 class="section-title fade-in">The Experience</h2>
+    <p class="section-sub fade-in">Premium grooming tailored to your style. Walk in sharp. Walk out sharper.</p>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <i class="fas fa-cut"></i>
+        <h3>Precision Cuts & Fades</h3>
+        <p>Classic, scissor, buzz, or modern burst fades. Every line intentional.</p>
+      </div>
+      <div class="service-card fade-in">
+        <i class="fas fa-spa"></i>
+        <h3>Beard Sculpting & Conditioning</h3>
+        <p>Hot towel prep, expert trimming, and premium oil finish.</p>
+      </div>
+      <div class="service-card fade-in">
+        <i class="fas fa-broom"></i>
+        <h3>Laser & Hair Removal</h3>
+        <p>Safe, professional body & facial hair removal. Smooth, confident results.</p>
+      </div>
+      <div class="service-card fade-in">
+        <i class="fas fa-hand-sparkles"></i>
+        <h3>Full Grooming Packages</h3>
+        <p>Shampoo, conditioning, shave, eyebrow trim, and skincare in one visit.</p>
+      </div>
+      <div class="service-card fade-in">
+        <i class="fas fa-child"></i>
+        <h3>Kids' Cuts</h3>
+        <p>Patient, gentle, and expert cuts for the next generation.</p>
+      </div>
+      <div class="service-card fade-in">
+        <i class="fas fa-crown"></i>
+        <h3>The Junior's Signature</h3>
+        <p>Full cut, beard sculpt, hot towel, facial, and styling. The ultimate experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual fade-in">
+      <img src="Juniors.webp" alt="Junior's Barbershop Interior" class="about-img">
+    </div>
+    <div class="about-text fade-in">
+      <h2>Built on Craft, Run on Respect</h2>
+      <p>Founded by <span class="highlight">Junior</span> and powered by a tight-knit crew of master barbers like <span class="highlight">Alex</span>, we don't just cut hair—we engineer confidence.</p>
+      <p>Our shop is spotless, our music is curated, and our coffee is always brewing. We take pride in listening first, cutting second. Whether it's a quick trim or a complete restyle, you'll never feel rushed.</p>
+      <p>As our clients say: <em>"You come in as a customer, you leave as a brother."</em> That's the Junior's standard.</p>
+      <a href="#booking" class="btn-outline" style="margin-top:1rem; display:inline-block;">Book Your Appointment</a>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <h2 class="section-title fade-in">What Our Clients Say</h2>
+    <p class="section-sub fade-in">Real reviews. Real results. Consistently rated 5 stars.</p>
+    <div class="review-grid">
+      <div class="review-card fade-in">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="review-text">"The team at Junior's Barbershop are professionals dedicated to your comfort, from the warm welcome to the final touch. Not to mention their perfect haircuts and expert beard trimming. Highly recommended!"</p>
+        <div class="review-author"><div class="initials">RS</div><span>Roudy Saad</span></div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="review-text">"I've been going to Alex for a while now. Every cut is clean, precise, and exactly what I ask for. The attention to detail is unmatched. You leave the chair feeling fresh and confident."</p>
+        <div class="review-author"><div class="initials">SB</div><span>Simon Beyrouthy</span></div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="review-text">"Highly recommended! Junior is the best barber and has top services. The best fade cut!! Hygiene is perfect and all the staff are so kind. You come as a customer, leave as a brother ❤️"</p>
+        <div class="review-author"><div class="initials">AA</div><span>Angelo Jenadri</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking">
+    <div class="booking-box fade-in">
+      <h2>Reserve Your Chair</h2>
+      <p style="color:var(--text-muted); margin-bottom:1.5rem;">Walk-ins welcome. Appointments recommended for peak hours.</p>
+      <div class="booking-info">
+        <div class="info-block"><i class="fas fa-phone"></i><p>+961 70 033 665</p></div>
+        <div class="info-block"><i class="fas fa-location-dot"></i><p>Ajaltoun, Lebanon</p></div>
+        <div class="info-block">
+          <i class="fas fa-clock"></i>
+          <p>Tue-Sat: 9AM - 9PM<br>Sun: 10:30AM - 1PM</p>
+        </div>
+      </div>
+      <a href="tel:+96170033665" class="btn-primary" style="display:block; width:100%; margin-bottom:1rem;"><i class="fas fa-calendar-check"></i> Call to Book</a>
+      <a href="https://www.instagram.com/juniors.barbershop1/" target="_blank" class="btn-outline" style="display:block; width:100%; margin-bottom:1rem;"><i class="fab fa-instagram"></i> Follow Us</a>
+      <a href="https://wa.me/96170033665" target="_blank" class="btn-outline" style="display:block; width:100%;"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="socials">
+      <a href="https://www.instagram.com/juniors.barbershop1/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="#" aria-label="Google Maps"><i class="fas fa-map-marker-alt"></i></a>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#about">Our Story</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#booking">Book</a>
+    </div>
+    <p class="copyright">&copy; <span id="year"></span> Junior's Barbershop. All rights reserved. Crafted with precision.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toggle = document.querySelector('.mobile-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      toggle.innerHTML = navLinks.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      toggle.innerHTML = '<i class="fas fa-bars"></i>';
+    }));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
